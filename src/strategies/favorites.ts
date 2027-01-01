@@ -47,7 +47,7 @@ export class FavoritesStrategy extends BaseModalStrategy {
         return found.url;
       }
     }
-    return null;
+    return this.getCachedCollections()[0]?.url ?? null;
   }
 
   protected findTargetTab(): HTMLElement | null {

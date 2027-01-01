@@ -9,7 +9,7 @@ interface CollectionPickerProps {
   activeCollection: CollectionInfo | null;
   locked: boolean;
   onSelectScope: (scope: FavoritesScope) => void;
-  onOpenCollection: () => void;
+  onOpenCollection: (collection?: CollectionInfo | null) => void;
   onScanCollections: () => void;
 }
 
@@ -24,8 +24,15 @@ export function CollectionPicker({
   onScanCollections,
 }: CollectionPickerProps) {
   const isCollectionMode = scope.mode === 'collection';
-  const selectedId =
-    scope.mode === 'collection' ? (scope.collectionId ?? activeCollection?.id) : undefined;
+  const effectiveCollection = isCollectionMode
+    ? ((scope.collectionId
+        ? availableCollections.find((item) => item.id === scope.collectionId)
+        : undefined) ??
+      activeCollection ??
+      availableCollections[0] ??
+      null)
+    : null;
+  const selectedId = isCollectionMode ? (scope.collectionId ?? effectiveCollection?.id) : undefined;
 
   const handleSelectCollection = (collection: CollectionInfo): void => {
     if (locked) {
@@ -52,11 +59,11 @@ export function CollectionPicker({
   };
 
   const hasSelectedCollection =
-    scope.mode === 'collection' && Boolean(scope.collectionUrl || activeCollection);
+    isCollectionMode && Boolean(scope.collectionUrl || effectiveCollection);
   const alreadyOnSelectedCollection =
     Boolean(activeCollection) &&
-    scope.mode === 'collection' &&
-    (!scope.collectionId || scope.collectionId === activeCollection?.id);
+    isCollectionMode &&
+    (!selectedId || selectedId === activeCollection?.id);
 
   return (
     <section
@@ -160,7 +167,7 @@ export function CollectionPicker({
               <button
                 type="button"
                 disabled={locked}
-                onClick={onOpenCollection}
+                onClick={() => onOpenCollection(effectiveCollection)}
                 className="ct-btn-secondary min-h-[44px] flex-1 rounded-md px-2.5 text-xs font-medium"
               >
                 {t.collections.openSelectedBtn}

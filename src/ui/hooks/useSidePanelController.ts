@@ -223,17 +223,34 @@ export function useSidePanelController(
     [dispatchCommand],
   );
 
-  const navigateToTarget = useCallback(async () => {
-    const cur = snapshotRef.current;
-    if (!cur) {
-      return;
-    }
-    await dispatchCommand({
-      type: 'NAVIGATE_TO_TARGET',
-      target: cur.target,
-      favoritesScope: cur.favoritesScope,
-    });
-  }, [dispatchCommand]);
+  const navigateToTarget = useCallback(
+    async (overrideScope?: FavoritesScope) => {
+      const cur = snapshotRef.current;
+      if (!cur) {
+        return;
+      }
+      const fallback = cur.pageStatus.activeCollection ?? cur.pageStatus.availableCollections?.[0];
+      const resolvedScope: FavoritesScope =
+        overrideScope ??
+        (cur.target === 'favorites' &&
+        cur.favoritesScope.mode === 'collection' &&
+        !cur.favoritesScope.collectionUrl &&
+        fallback
+          ? {
+              mode: 'collection',
+              collectionId: fallback.id,
+              collectionName: fallback.name,
+              collectionUrl: fallback.url,
+            }
+          : cur.favoritesScope);
+      await dispatchCommand({
+        type: 'NAVIGATE_TO_TARGET',
+        target: cur.target,
+        favoritesScope: resolvedScope,
+      });
+    },
+    [dispatchCommand],
+  );
 
   const recheckPage = useCallback(async () => {
     setLoading(true);

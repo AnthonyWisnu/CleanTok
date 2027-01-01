@@ -1,6 +1,6 @@
 {
   "name": "cleantok",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Open-source, 100% local 3-in-1 Chrome extension to safely clean TikTok Likes, Favorites (All Posts & Per Collection), and Reposts.",
   "license": "MIT",

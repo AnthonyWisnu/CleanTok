@@ -66,7 +66,18 @@ export function App({ controllerOptions }: AppProps = {}) {
             activeCollection={snapshot.pageStatus.activeCollection ?? null}
             locked={sessionLocked}
             onSelectScope={(scope) => void controller.setFavoritesScope(scope)}
-            onOpenCollection={() => void controller.navigateToTarget()}
+            onOpenCollection={(col) =>
+              void controller.navigateToTarget(
+                col
+                  ? {
+                      mode: 'collection',
+                      collectionId: col.id,
+                      collectionName: col.name,
+                      collectionUrl: col.url,
+                    }
+                  : undefined,
+              )
+            }
             onScanCollections={() => void controller.scanCollections()}
           />
         ) : null}

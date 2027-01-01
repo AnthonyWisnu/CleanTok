@@ -5,7 +5,7 @@
     <strong>Local, open-source 3-in-1 Chrome Side Panel extension for cleaning TikTok Likes, Favorites (All Posts &amp; Per Collection), and Reposts inside your own browser session.</strong>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-1.0.0-111317?style=flat-square" alt="Version 1.0.0" />
+    <img src="https://img.shields.io/badge/version-1.0.1-111317?style=flat-square" alt="Version 1.0.1" />
     <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-111317?style=flat-square" alt="Chrome Manifest V3" />
     <img src="https://img.shields.io/badge/TypeScript-5.8%20Strict-111317?style=flat-square" alt="TypeScript 5.8 Strict" />
     <img src="https://img.shields.io/badge/privacy-100%25%20local-111317?style=flat-square" alt="100% Local" />
@@ -91,7 +91,7 @@ TikTok Web offers no bulk-remove action for liked videos, saved favorites, or re
 
 ### Option 1: Install from Release ZIP (Recommended)
 
-1. Download `cleantok-1.0.0-chrome.zip` from the **Releases** tab and extract it to a permanent folder.
+1. Download `cleantok-1.0.1-chrome.zip` from the **Releases** tab and extract it to a permanent folder.
 2. Navigate to `chrome://extensions` (or `edge://extensions`) and toggle **Developer mode** on.
 3. Select **Load unpacked** and choose the extracted folder.
 4. Pin **CleanTok** to the browser toolbar, open `https://www.tiktok.com`, and click the CleanTok icon to open the Side Panel.
@@ -105,7 +105,7 @@ npm install
 npm run build
 ```
 
-Load `.output/chrome-mv3/` in `chrome://extensions` via **Load unpacked**. Run `npm run zip` to generate `.output/cleantok-1.0.0-chrome.zip`.
+Load `.output/chrome-mv3/` in `chrome://extensions` via **Load unpacked**. Run `npm run zip` to generate `.output/cleantok-1.0.1-chrome.zip`.
 
 ### Quick Usage
 
@@ -212,20 +212,21 @@ npm run lint          # ESLint + max-lines <= 300 + pure-core boundary checks
 npm run format:check  # Prettier formatting check
 npm run test          # Vitest unit, DOM fixture, runtime, storage, i18n, and UI tests
 npm run build         # Production Chrome MV3 bundle (.output/chrome-mv3/)
-npm run zip           # Distributable archive (.output/cleantok-1.0.0-chrome.zip)
+npm run zip           # Distributable archive (.output/cleantok-1.0.1-chrome.zip)
 ```
 
 ---
 
 ## Troubleshooting
 
-| Symptom                                           | Cause on TikTok Web                                                                                                                               | Resolution                                                                                                                                            |
-| :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Liked tab says empty on an older account**      | TikTok caps active `Like List` history on its servers (commonly around the most recent few thousand likes), whereas Favorites are retained longer | Check again after 12 to 48 hours for server re-indexing, or verify via TikTok Settings -> **Account -> Download your data** (`user_data_tiktok.json`) |
-| **Liked or Favorites grid turns blank black**     | Known TikTok Web frontend quirk after removing hundreds of items consecutively                                                                    | CleanTok waits up to 6 seconds and performs one soft tab-bounce automatically; if it stays blank, rest the account for 30 to 60 minutes and reload    |
-| **Reposts tab does not appear on profile**        | TikTok sets `display: none` on `[data-e2e="repost-tab"]` when you have zero reposts                                                               | Normal behavior; CleanTok detects this condition and completes cleanly with no errors                                                                 |
-| **Captcha dialog appears mid-session**            | TikTok anti-automation challenge                                                                                                                  | CleanTok pauses immediately (`PAUSED_CAPTCHA`); solve the puzzle manually on `tiktok.com`, then click **Resume**                                      |
-| **Delays slow down while working in another app** | Chrome throttles timers in minimized or fully occluded background windows                                                                         | Use **Move to mini window** and keep the mini window unminimized behind your main window                                                              |
+| Symptom                                                                                      | Cause on TikTok Web                                                                                                                                                                                                                         | Resolution                                                                                                                                                                                                             |
+| :------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Favorites `Posts` counter is higher than the visible grid (or stays non-zero when empty)** | TikTok keeps IDs of deleted, private (`status_self_see`), expired Spark Ads (`dark post`), and moderated/banned videos in its counter while hiding them from the Web grid and rejecting direct API unfavorite requests (`HTTP 400 / 10201`) | All visible active videos clean normally; check the TikTok mobile app for any removable "Unavailable" tiles, or organize remaining active videos into a fresh Collection folder whose counter reflects only live items |
+| **Liked tab says empty on an older account**                                                 | TikTok caps active `Like List` history on its servers (commonly around the most recent few thousand likes), whereas Favorites are retained longer                                                                                           | Check again after 12 to 48 hours for server re-indexing, or verify via TikTok Settings -> **Account -> Download your data** (`user_data_tiktok.json`)                                                                  |
+| **Liked or Favorites grid turns blank black**                                                | Known TikTok Web frontend quirk after removing hundreds of items consecutively                                                                                                                                                              | CleanTok waits up to 6 seconds and performs one soft tab-bounce automatically; if it stays blank, rest the account for 30 to 60 minutes and reload                                                                     |
+| **Reposts tab does not appear on profile**                                                   | TikTok sets `display: none` on `[data-e2e="repost-tab"]` when you have zero reposts                                                                                                                                                         | Normal behavior; CleanTok detects this condition and completes cleanly with no errors                                                                                                                                  |
+| **Captcha dialog appears mid-session**                                                       | TikTok anti-automation challenge                                                                                                                                                                                                            | CleanTok pauses immediately (`PAUSED_CAPTCHA`); solve the puzzle manually on `tiktok.com`, then click **Resume**                                                                                                       |
+| **Delays slow down while working in another app**                                            | Chrome throttles timers in minimized or fully occluded background windows                                                                                                                                                                   | Use **Move to mini window** and keep the mini window unminimized behind your main window                                                                                                                               |
 
 ---
 

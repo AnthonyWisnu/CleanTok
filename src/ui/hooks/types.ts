@@ -40,7 +40,7 @@ export interface SidePanelController {
   updateConfig: (patch: Partial<SafetyConfig>) => Promise<void>;
   addWhitelistHandle: (raw: string) => Promise<WhitelistAddResult>;
   removeWhitelistHandle: (handle: string) => Promise<void>;
-  navigateToTarget: () => Promise<void>;
+  navigateToTarget: (overrideScope?: FavoritesScope) => Promise<void>;
   recheckPage: () => Promise<void>;
   openTikTok: () => Promise<void>;
   detachMiniWindow: () => Promise<void>;

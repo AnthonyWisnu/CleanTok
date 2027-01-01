@@ -235,6 +235,61 @@ describe('CleanTok Side Panel UI (Fase 5)', () => {
     });
   });
 
+  it('auto-selects the first detected collection and exposes Open collection when scope has no collectionId yet', async () => {
+    const harness = createHarness(
+      createBaseSnapshot({
+        target: 'favorites',
+        favoritesScope: { mode: 'collection' },
+        pageStatus: {
+          isTikTokTab: true,
+          isLoggedIn: true,
+          isOnTargetTab: false,
+          isVideoModalOpen: false,
+          url: 'https://www.tiktok.com/@tester',
+          availableCollections: [
+            {
+              id: '7084614794250046235',
+              name: 'JON',
+              url: 'https://www.tiktok.com/@tester/collection/JON-7084614794250046235',
+              itemCount: 1,
+            },
+          ],
+          activeCollection: null,
+          isRepostTabHidden: false,
+        },
+      }),
+    );
+
+    render(
+      <App
+        controllerOptions={{
+          client: harness.client,
+          repository: harness.repository,
+        }}
+      />,
+    );
+
+    const jonBtn = await screen.findByRole('button', { name: /JON/i });
+    expect(jonBtn).toHaveAttribute('aria-pressed', 'true');
+
+    const openBtn = screen.getByRole('button', { name: 'Buka koleksi' });
+    fireEvent.click(openBtn);
+
+    await waitFor(() => {
+      const navCmd = harness.commands.find((c) => c.type === 'NAVIGATE_TO_TARGET');
+      expect(navCmd).toEqual({
+        type: 'NAVIGATE_TO_TARGET',
+        target: 'favorites',
+        favoritesScope: {
+          mode: 'collection',
+          collectionId: '7084614794250046235',
+          collectionName: 'JON',
+          collectionUrl: 'https://www.tiktok.com/@tester/collection/JON-7084614794250046235',
+        },
+      });
+    });
+  });
+
   it('shows connection error recovery and hides setup guide when page is ready', async () => {
     const harness = createHarness(
       createBaseSnapshot({
